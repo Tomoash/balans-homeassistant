@@ -3,7 +3,8 @@
 v0.3.0: slider position (01B chevron), read-only heating values (03I-T, 03I-R).
 v0.4.0: device health (firmware 2.38.0+).
 v0.5.0: thermostat values moved to climate.py when the firmware has the "climate" block.
-v0.6.0: proximity value (firmware 2.38.3+), off by default."""
+v0.6.0: proximity value (firmware 2.38.3+), off by default.
+v0.7.4: state of the Ethernet chip (firmware 2.44.0+, nets.eth.hw), diagnostic."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -111,6 +112,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
         ents.append(BalansSlider(coord))
     if isinstance(d.get("health"), dict):                              # firmware 2.38.0+
         ents.append(BalansHealth(coord))
+    if isinstance(((d.get("nets") or {}).get("eth") or {}).get("hw"), str):   # firmware 2.44.0+
+        ents.append(BalansEthernet(coord))
     if isinstance(d.get("prox"), dict) and "value" in d["prox"]:       # firmware 2.38.3+
         ents.append(BalansProximity(coord))
     if d.get("heat"):                                                  # heating modules: values only, no control yet
@@ -197,6 +200,32 @@ class BalansHealth(BalansEntity, SensorEntity):
     def extra_state_attributes(self) -> dict:
         rs = (self.coordinator.data.get("health") or {}).get("reasons")
         return {"reasons": [str(r) for r in rs] if isinstance(rs, list) else []}
+
+
+class BalansEthernet(BalansEntity, SensorEntity):
+    """v0.7.4: the W5500 Ethernet chip of the 02 CORE (firmware 2.44.0+): starting / running / retrying / not_found / off.
+    "off" = the setting "Ethernet" of the switch is off (an 02 CORE without the chip, e.g. with the 03K module)."""
+    _attr_translation_key = "ethernet"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["starting", "running", "retrying", "not_found", "off"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coord: BalansCoordinator) -> None:
+        super().__init__(coord, "ethernet")
+
+    def _e(self) -> dict:
+        e = (self.coordinator.data.get("nets") or {}).get("eth")
+        return e if isinstance(e, dict) else {}
+
+    @property
+    def native_value(self) -> str | None:
+        v = self._e().get("hw")
+        return v if v in self._attr_options else None
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        e = self._e()
+        return {"link": bool(e.get("link")), "connected": bool(e.get("up"))}
 
 
 class BalansProximity(BalansEntity, SensorEntity):
