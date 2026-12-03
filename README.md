@@ -40,7 +40,7 @@ MQTT broker ani cloud: vypínač se v síti najde sám a stačí mu vložit API 
 | **Energie** | Odhad příkonu a spotřeby (jde přímo do přehledu Energie), frekvence sítě. |
 | **Topení** | Stav každé zóny topení, teplota podlahy, důvod, proč zóna topí nebo netopí. U modulu 03I-R za stykačem HDO i *Topný přívod*: zda je na přívodu napětí (firmware 2.43.2 a novější jen se zapnutou volbou *Topení za HDO* ve vypínači; po jejím zapnutí integraci znovu načtěte). |
 | **Scény** | Pojmenované scény vypínače jako *tlačítka*. |
-| **Dohled** | Porucha (s kódy a texty), zdraví zařízení, síla Wi-Fi, doba běhu, přiblížení ruky (pro ladění citlivosti). |
+| **Dohled** | Porucha (s kódy a texty), zdraví zařízení, síla Wi-Fi, stav Ethernetu, doba běhu, přiblížení ruky (pro ladění citlivosti). |
 | **Správa** | S tokenem správce navíc instalace firmwaru, Zablikat (najdete vypínač na zdi) a Restart. |
 
 Všechny názvy entit a texty nastavení jsou **česky i anglicky** podle jazyka Home Assistantu.
@@ -130,7 +130,7 @@ firmware nenaběhne, vrátí se sám k předchozí verzi.
 ## Podporovaný hardware
 
 Čelní panely 01 Classic, 01B Chevron, 01C Display, 01D Quad, 01E Sense a 01F (klávesnice Faradite TAP, 5 nebo 6 tlačítek).
-Výkonové moduly relé, triak, LED stmívač, RGBW, PoE IO, DALI, žaluzie, 0–10 V, topení 03I-T a 03I-R a modul bez výstupů.
+Výkonové moduly relé, triak, LED stmívač, RGBW, PoE IO, DALI, žaluzie, 0–10 V, topení 03I-T a 03I-R, 03L Combo (relé a dva stmívače), 03K bez nulového vodiče a modul bez výstupů.
 Doporučený firmware vypínače 2.42 a novější; se starším firmwarem integrace funguje, jen bez novějších funkcí.
 
 ## Podpora

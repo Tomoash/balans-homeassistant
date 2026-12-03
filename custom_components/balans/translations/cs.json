@@ -252,6 +252,24 @@
       },
       "proximity": {
         "name": "Přiblížení"
+      },
+      "ethernet": {
+        "name": "Ethernet",
+        "state": {
+          "starting": "Spouští se",
+          "running": "Běží",
+          "retrying": "Zkouší znovu",
+          "not_found": "Čip nenalezen",
+          "off": "Vypnuto"
+        },
+        "state_attributes": {
+          "link": {
+            "name": "Kabel připojen"
+          },
+          "connected": {
+            "name": "Připojeno"
+          }
+        }
       }
     },
     "switch": {
